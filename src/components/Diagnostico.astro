@@ -1,6 +1,6 @@
 ---
 // Autodiagnóstico de 8 preguntas. Se calcula en el navegador; no se envía nada.
-import { SERVICIOS } from "../data/site";
+import { SERVICIOS, AREAS } from "../data/site";
 const PREGUNTAS = [
   { q: "Si faltas una semana, ¿la empresa se resiente de verdad?", s: ["organizacion-empresarial"] },
   { q: "¿Casi todos los problemas acaban en tu mesa?", s: ["organizacion-empresarial", "gestion-y-direccion"] },
@@ -10,14 +10,19 @@ const PREGUNTAS = [
   { q: "¿Hay retrasos, retrabajos o mermas con frecuencia?", s: ["procesos-de-produccion"] },
   { q: "¿Tienes material parado en el almacén y, a la vez, te falta lo urgente?", s: ["logistica-y-compras"] },
   { q: "¿Haces descuentos por miedo a perder clientes?", s: ["estrategia-comercial"] },
+  { q: "¿Hay algo escrito sobre qué pasa si un socio se va, falta o hay que preparar el relevo?", s: ["legal-y-mediacion", "seguros-y-prevision-social"] },
+  { q: "Si mañana os bloquean los ordenadores o roban datos, ¿no sabríais qué hacer?", s: ["ciberseguridad"] },
 ];
-const nombres = Object.fromEntries(SERVICIOS.map((s) => [s.slug, s.nombre]));
+const nombres = Object.fromEntries([
+  ...SERVICIOS.map((s) => [s.slug, { n: s.nombre, href: `/consultoria/${s.slug}/` }]),
+  ...AREAS.map((a) => [a.slug, { n: a.nombre, href: `/servicios/${a.slug}/` }]),
+]);
 ---
 <section class="section field-paper diag" id="diagnostico" aria-labelledby="diag-title">
   <div class="wrap diag__grid">
     <header class="diag__head">
-      <h2 id="diag-title" class="reveal">¿Podemos ayudarte? Compruébalo en 1 minuto.</h2>
-      <p class="lede muted reveal">Ocho preguntas sinceras. Se calcula en tu navegador: no guardamos ni enviamos nada.</p>
+      <h2 id="diag-title" class="reveal">¿Tu empresa depende demasiado de ti? Compruébalo en 1 minuto.</h2>
+      <p class="lede muted reveal">Diez preguntas sinceras. Se calcula en tu navegador: no guardamos ni enviamos nada.</p>
       <p class="diag__progress label" aria-live="polite"><span class="diag__count">0</span> / {PREGUNTAS.length} respondidas</p>
       <div class="diag__bar" aria-hidden="true"><span></span></div>
     </header>
@@ -94,7 +99,7 @@ const nombres = Object.fromEntries(SERVICIOS.map((s) => [s.slug, s.nombre]));
     res.querySelector(".diag__text").textContent = txt;
     const top = Object.entries(per).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 3);
     res.querySelector(".diag__svcs").innerHTML = top.length
-      ? top.map(([s]) => `<li><a href="/consultoria/${s}/">${nombres[s]}</a></li>`).join("")
+      ? top.map(([s]) => `<li><a href="${nombres[s].href}">${nombres[s].n}</a></li>`).join("")
       : `<li>Una conversación sin compromiso</li>`;
     try { sessionStorage.setItem("arcansi-diag", `Resultado del test: ${lvl} (${sum}/${total * 2}).\n${lines.join("\n")}\n\n`); } catch {}
     form.hidden = true; res.hidden = false; res.focus();

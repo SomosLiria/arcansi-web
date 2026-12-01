@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE, SERVICIOS, AREAS, CAMINO } from "../data/site";
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "Cómo te ayudamos", item: `${SITE.url}/como-te-ayudamos/` },
+    ],
+  },
+];
+const arrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+---
+<Base
+  title="Cómo ayudamos a los dirigentes de pyme"
+  description="Del diagnóstico a la acción con un solo interlocutor: consultoría para ordenar tu pyme y servicios propios en legal, seguros, personal, ciberseguridad y tecnología."
+  schema={schema}
+>
+  <PageHero title="Un solo camino, un solo interlocutor" lomo="Cómo te ayudamos" crumbs={[{ href: "/como-te-ayudamos/", label: "Cómo te ayudamos" }]}>
+    <p>Primero entendemos tu empresa. Después la ordenamos contigo. Y cuando hace falta ejecutar, lo hace el propio grupo Arcansi. Tú no tienes que coordinar a nadie.</p>
+  </PageHero>
+
+  <section class="section field-paper">
+    <div class="wrap path">
+      <ol class="path__steps">
+        {CAMINO.map((p) => (
+          <li class="reveal"><span class="path__n">{p.n}</span><h2>{p.titulo}</h2><p>{p.texto}</p></li>
+        ))}
+      </ol>
+      <a class="path__link reveal" href="/metodologia/">Ver la metodología en detalle</a>
+    </div>
+  </section>
+
+  <section class="section field-paper offer" aria-labelledby="ordenar">
+    <div class="wrap offer__grid">
+      <div class="offer__col">
+        <p class="label offer__eyebrow">Paso 02 · Consultoría</p>
+        <h2 id="ordenar" class="offer__title reveal">Para ordenar la empresa</h2>
+        <p class="offer__lede">Trabajamos contigo, como dirigente, sobre las seis áreas que deciden si una pyme funciona sin ti.</p>
+        <ul class="list">
+          {SERVICIOS.map((s) => (
+            <li class="reveal"><a href={`/consultoria/${s.slug}/`}><span class="list__tab label">{s.lomo}</span><span class="list__body"><strong>{s.nombre}</strong><span>{s.resumen}</span></span><Fragment set:html={arrow} /></a></li>
+          ))}
+        </ul>
+      </div>
+      <div class="offer__col">
+        <p class="label offer__eyebrow">Paso 03 · Servicios del grupo</p>
+        <h2 class="offer__title reveal">Para ejecutar y proteger</h2>
+        <p class="offer__lede">Cuando el plan lo pide, lo hacemos nosotros mismos, sin intermediarios.</p>
+        <ul class="list">
+          {AREAS.map((a) => (
+            <li class="reveal"><a href={`/servicios/${a.slug}/`}><span class="list__tab label">{a.lomo}</span><span class="list__body"><strong>{a.nombre}</strong><span>{a.resumen}</span></span><Fragment set:html={arrow} /></a></li>
+          ))}
+        </ul>
+        <figure class="offer__img reveal">
+          <img src="/img/carpinteria-revision.webp" srcset="/img/carpinteria-revision-900.webp 900w, /img/carpinteria-revision.webp 1536w" sizes="(max-width: 900px) 100vw, 45vw"
+            width="1536" height="1024" loading="lazy" decoding="async"
+            alt="Una carpintera compara una muestra de barniz con una puerta de roble mientras el dueño del taller observa" />
+          <figcaption>Cada empresa es distinta. El plan también.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="¿No sabes por dónde empezar?" text="Es lo normal. Cuéntanos qué pasa en tu empresa o haz el test, y te diremos con sinceridad qué tocaríamos primero." />
+</Base>
+
+<style>
+  .path__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .path__steps li { border-top: 3px solid var(--gold); padding-top: 1rem; }
+  .path__n { font-family: var(--font-display); font-size: 2.4rem; color: var(--gold-press); line-height: 1; }
+  .path__steps h2 { font-size: var(--step-1); color: var(--navy); margin: .6rem 0 .4rem; }
+  .path__steps p { color: var(--ink-soft); }
+  .path__link { display: inline-block; margin-top: 2.5rem; font-weight: 700; color: var(--navy); }
+  .offer { padding-top: 0; }
+  .offer__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: start; }
+  .offer__eyebrow { color: var(--gold-press); font-size: 1rem; }
+  .offer__title { font-size: var(--step-3); color: var(--navy); margin: .4rem 0 .8rem; }
+  .offer__lede { color: var(--ink-soft); margin-bottom: 1.5rem; max-width: 44ch; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
+  .list a { display: grid; grid-template-columns: 6.5rem 1fr 1.4rem; gap: 1rem; align-items: center; padding: 1.1rem .2rem; border-bottom: 1px solid var(--paper-edge); text-decoration: none; transition: background-color .25s, padding .35s var(--ease-out); }
+  .list a:hover { background: #fff; padding-left: .8rem; }
+  .list__tab { background: var(--navy); color: var(--gold); border-radius: 4px; padding: .3rem .5rem; text-align: center; font-size: .85rem; }
+  .list__body strong { display: block; color: var(--navy); font-size: 1.05rem; }
+  .list__body span { display: block; color: var(--ink-soft); font-size: .92rem; margin-top: .2rem; }
+  .list :global(svg) { width: 1.3rem; height: 1.3rem; color: var(--navy); }
+  .offer__img { margin: 2.5rem 0 0; }
+  .offer__img img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,28,67,.55); }
+  .offer__img figcaption { margin-top: .8rem; color: var(--ink-soft); font-size: .95rem; }
+  @media (max-width: 980px) { .path__steps { grid-template-columns: 1fr 1fr; } .offer__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .path__steps { grid-template-columns: 1fr; } .list a { grid-template-columns: 1fr 1.4rem; } .list__tab { grid-column: 1 / -1; justify-self: start; } }
+</style>

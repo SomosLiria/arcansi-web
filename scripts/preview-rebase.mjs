@@ -9,7 +9,8 @@ for (const f of walk("dist")) {
   s = s.replace(/((?:href|src|action|content)=["'])\/(?!\/)/g, `$1${BASE}/`)
        .replace(/(srcset=["'][^"']*)/g, (m) => m.replace(/(^|,\s*|=["'])\/(?!\/)/g, `$1${BASE}/`))
        .replace(/url\(\s*(["']?)\/(?!\/)/g, `url($1${BASE}/`)
-       .replace(/(["'`])\/(_astro|fonts|img)\//g, `$1${BASE}/$2/`);
+       .replace(/(["'`])\/(_astro|fonts|img)\//g, `$1${BASE}/$2/`)
+       .replace(/"href":"\/(?!\/)/g, `"href":"${BASE}/`);
   if (f.endsWith(".html")) s = s.replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow" />');
   writeFileSync(f, s);
 }

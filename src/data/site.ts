@@ -8,11 +8,33 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: "/situaciones/", label: "Situaciones" },
-  { href: "/consultoria/", label: "Consultoría" },
-  { href: "/servicios/", label: "Servicios" },
-  { href: "/metodologia/", label: "Metodología" },
+  { href: "/situaciones/", label: "¿Te reconoces?" },
+  { href: "/como-te-ayudamos/", label: "Cómo te ayudamos" },
   { href: "/sobre-arcansi/", label: "Sobre Arcansi" },
+];
+
+/** Perfil del cliente: el dirigente que ha crecido sin estructura. */
+export const PERFIL = {
+  titulo: "Tu empresa ha crecido. Tu forma de dirigirla, todavía no.",
+  texto: [
+    "Empezaste con tu oficio y mucho esfuerzo. Hoy tienes equipo, clientes y facturación, pero todo sigue pasando por tu mesa.",
+    "Corres todo el día y no sabes muy bien hacia dónde. Mucho movimiento, poca dirección. No te faltan ganas: te falta estructura.",
+  ],
+  rasgos: [
+    "Trabajas más horas que nadie en tu empresa",
+    "Facturas más que nunca y no sabes si ganas dinero",
+    "Si faltas unos días, todo se para",
+    "Las decisiones importantes siempre esperan a mañana",
+  ],
+};
+
+export type Paso = { n: string; titulo: string; texto: string };
+/** Un único camino: la consultoría ordena y el grupo ejecuta. */
+export const CAMINO: Paso[] = [
+  { n: "01", titulo: "Escuchamos y diagnosticamos", texto: "Visitamos tu empresa, hablamos contigo y con tu equipo y te entregamos un diagnóstico por escrito. Sin compromiso." },
+  { n: "02", titulo: "Ponemos orden", texto: "Un plan de consultoría a medida: estructura, números, dirección, procesos, compras y ventas." },
+  { n: "03", titulo: "Ejecutamos lo que haga falta", texto: "Con nuestros propios equipos: pactos de socios, seguros, personal, ciberseguridad, IA y software. Un solo interlocutor." },
+  { n: "04", titulo: "Te dejamos en marcha", texto: "Formamos a tu equipo para que no nos necesites. Si quieres, hacemos seguimiento." },
 ];
 
 export type Situacion = {

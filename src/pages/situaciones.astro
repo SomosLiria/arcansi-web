@@ -2,16 +2,31 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
-import { SITUACIONES, SERVICIOS } from "../data/site";
+import { SITUACIONES, SERVICIOS, PERFIL } from "../data/site";
 const nombre = (slug: string) => SERVICIOS.find((s) => s.slug === slug)!;
 ---
 <Base
-  title="Problemas habituales en pymes y su solución"
+  title="¿Te reconoces? El dirigente de pyme que ha crecido sin estructura"
   description="Facturar sin beneficio, una empresa que depende del dueño, conflictos entre socios, un equipo que no responde. Situaciones reales de pymes y cómo se ordenan."
 >
-  <PageHero title="Situaciones que vemos cada semana" lomo="Situaciones" crumbs={[{ href: "/situaciones/", label: "Situaciones" }]}>
-    <p>No eres el único. Son más comunes de lo que crees, y todas tienen solución.</p>
+  <PageHero title={PERFIL.titulo} lomo="¿Te reconoces?" crumbs={[{ href: "/situaciones/", label: "¿Te reconoces?" }]}>
+    {PERFIL.texto.map((t) => <p>{t}</p>)}
   </PageHero>
+
+  <section class="section field-paper perfil">
+    <div class="wrap perfil__grid">
+      <figure class="perfil__img reveal">
+        <img src="/img/carpinteria-revision.webp" srcset="/img/carpinteria-revision-900.webp 900w, /img/carpinteria-revision.webp 1536w" sizes="(max-width: 900px) 100vw, 50vw"
+          width="1536" height="1024" loading="lazy" decoding="async"
+          alt="Una carpintera compara una muestra de barniz con una puerta de roble mientras el dueño del taller observa" />
+      </figure>
+      <div>
+        <h2 class="perfil__t reveal">Así es el dirigente con el que trabajamos</h2>
+        <ul class="perfil__list reveal">{PERFIL.rasgos.map((x) => <li>{x}</li>)}</ul>
+        <p class="perfil__close reveal">Abajo tienes las seis situaciones que más vemos. Si te ves en alguna, <a href="/#diagnostico">haz el test</a> o <a href="/contacto/">cuéntanos tu caso</a>.</p>
+      </div>
+    </div>
+  </section>
 
   <section class="section field-paper">
     <div class="wrap cases">
@@ -36,6 +51,15 @@ const nombre = (slug: string) => SERVICIOS.find((s) => s.slug === slug)!;
 </Base>
 
 <style>
+  .perfil { padding-bottom: 0; }
+  .perfil__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .perfil__img { margin: 0; }
+  .perfil__img img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,28,67,.55); }
+  .perfil__t { font-size: var(--step-2); color: var(--navy); margin-bottom: 1.2rem; }
+  .perfil__list { margin: 0 0 1.5rem; padding-left: 1.2rem; display: grid; gap: .5rem; font-size: var(--step-1); }
+  .perfil__close { color: var(--ink-soft); }
+  .perfil__close a { color: var(--navy); font-weight: 700; }
+  @media (max-width: 900px) { .perfil__grid { grid-template-columns: 1fr; } }
   .cases { display: grid; gap: clamp(4rem, 8vw, 7rem); }
   .case { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; scroll-margin-top: calc(var(--tab-h) + 2rem); }
   .case:nth-child(2n) .case__sheet { order: 2; }
