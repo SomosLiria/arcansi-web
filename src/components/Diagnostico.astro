@@ -13,9 +13,21 @@ const PREGUNTAS = [
   { q: "¿No hay nada escrito sobre qué pasa si un socio se va, falta o llega el relevo?", s: ["legal-y-mediacion", "seguros-y-prevision-social"] },
   { q: "Si mañana os bloquean los ordenadores o roban datos, ¿estaríais perdidos?", s: ["ciberseguridad"] },
 ];
+// Lo primero que puedes hacer tú mismo esta semana, por área
+const PASOS: Record<string, string> = {
+  "organizacion-empresarial": "Apunta durante una semana todo lo que pasa por tu mesa y marca qué podría resolver otra persona.",
+  "control-financiero": "Calcula el margen real de tus cinco productos o servicios más vendidos, mano de obra incluida.",
+  "gestion-y-direccion": "Reserva 30 minutos a la semana, siempre el mismo día, solo para decidir con tu equipo clave.",
+  "procesos-de-produccion": "Elige el trabajo que más se retrasa y anota cada paso que da, quién lo hace y cuánto espera.",
+  "logistica-y-compras": "Haz una lista de lo que lleva más de seis meses parado y de lo que se te ha agotado este mes.",
+  "estrategia-comercial": "Revisa los descuentos que hiciste el último trimestre y cuánto margen te costaron.",
+  "legal-y-mediacion": "Pregúntate qué pasaría mañana si un socio quisiera irse. Si no hay respuesta escrita, ese es tu punto de partida.",
+  "seguros-y-prevision-social": "Comprueba qué pasaría con las participaciones si faltara un socio y si la empresa podría comprarlas.",
+  "ciberseguridad": "Activa la verificación en dos pasos en el correo de toda la empresa y comprueba que tienes copias de seguridad fuera de la oficina.",
+};
 const nombres = Object.fromEntries([
-  ...SERVICIOS.map((s) => [s.slug, { n: s.nombre, href: `/consultoria/${s.slug}/` }]),
-  ...AREAS.map((a) => [a.slug, { n: a.nombre, href: `/servicios/${a.slug}/` }]),
+  ...SERVICIOS.map((s) => [s.slug, { n: s.nombre, href: `/consultoria/${s.slug}/`, paso: PASOS[s.slug] }]),
+  ...AREAS.map((a) => [a.slug, { n: a.nombre, href: `/servicios/${a.slug}/`, paso: PASOS[a.slug] }]),
 ]);
 ---
 <section class="section field-paper diag" id="diagnostico" aria-labelledby="diag-title">
@@ -54,6 +66,8 @@ const nombres = Object.fromEntries([
       <p class="diag__text"></p>
       <p class="label diag__subt">Por dónde empezaríamos</p>
       <ul class="diag__svcs"></ul>
+      <p class="label diag__subt">Lo que puedes hacer tú esta semana</p>
+      <p class="diag__paso"></p>
       <div class="diag__actions">
         <a class="stamp diag__contact" href="/contacto/">Cuéntanos tu situación
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -101,6 +115,8 @@ const nombres = Object.fromEntries([
     res.querySelector(".diag__svcs").innerHTML = top.length
       ? top.map(([s]) => `<li><a href="${nombres[s].href}">${nombres[s].n}</a></li>`).join("")
       : `<li>Una conversación sin compromiso</li>`;
+    const primero = top.length ? nombres[top[0][0]].paso : "";
+    res.querySelector(".diag__paso").textContent = primero || "Escribe en un papel las tres cosas que más te quitan el sueño de tu empresa. Es el mejor punto de partida para hablar.";
     try { sessionStorage.setItem("arcansi-diag", `Resultado del test: ${lvl} (${sum}/${total * 2}).\n${lines.join("\n")}\n\n`); } catch {}
     form.hidden = true; res.hidden = false; res.focus();
     res.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -142,6 +158,7 @@ const nombres = Object.fromEntries([
   .diag__level { color: var(--gold); font-size: 1rem; }
   .diag__title { font-size: var(--step-2); color: #fff; margin: .6rem 0 .8rem; }
   .diag__text { color: var(--on-navy); font-size: var(--step-1); line-height: 1.5; }
+  .diag__paso { color: var(--on-navy); line-height: 1.5; }
   .diag__subt { color: var(--gold); margin: 1.8rem 0 .7rem; font-size: 1rem; }
   .diag__svcs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .diag__svcs :global(a), .diag__svcs :global(li) { display: inline-block; padding: .55rem 1rem; border-radius: 999px; border: 1.5px solid rgba(207,162,62,.6); color: var(--on-navy); text-decoration: none; font-weight: 600; background: none; }

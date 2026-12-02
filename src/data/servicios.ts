@@ -78,6 +78,26 @@ export const AREAS: Area[] = [
             q: "¿En qué casos son útiles?",
             a: "En empresas familiares que preparan la sucesión, tienen varios familiares en la propiedad o en la gestión, quieren fijar criterios para incorporar familiares o necesitan acordar cómo se decidirá y cómo se resolverán los desacuerdos.",
           },
+          {
+            q: "¿Qué incluye un protocolo familiar?",
+            a: "Normalmente: quién decide qué en la empresa y en la familia, requisitos para que un familiar trabaje en la empresa y cómo se fija su sueldo, cómo se elegirá y preparará el relevo, qué pasa con las participaciones si alguien quiere vender, fallece o se divorcia, y cómo se resolverán los desacuerdos.",
+          },
+          {
+            q: "¿Quién participa y cómo se hace?",
+            a: "Empezamos con conversaciones individuales con cada miembro de la familia, sin presión. Después hacemos un diagnóstico, reuniones conjuntas moderadas por alguien neutral y la redacción del documento, que se revisa periódicamente.",
+          },
+          {
+            q: "¿Es vinculante?",
+            a: "El protocolo es sobre todo un compromiso moral entre la familia. Los acuerdos que necesitan validez legal (por ejemplo, sobre la transmisión de participaciones) se trasladan a los estatutos o a otros documentos con revisión jurídica.",
+          },
+          {
+            q: "¿Y si un familiar no quiere participar?",
+            a: "Es más habitual de lo que parece. Primero escuchamos sus motivos por separado; muchas veces la resistencia viene de no sentirse escuchado. Si el conflicto ya está abierto, la mediación ayuda a desbloquearlo antes de seguir.",
+          },
+          {
+            q: "¿Puedo consultaros sin que lo sepan los demás socios?",
+            a: "Sí. La primera conversación puede ser solo contigo y es confidencial. Tú decides cuándo y cómo implicar al resto de la familia.",
+          },
         ],
       },
       {
@@ -244,9 +264,10 @@ export const AREAS: Area[] = [
     seoDescription:
       "Centro de operaciones de ciberseguridad (SOC) para pymes: monitorización, detección y respuesta a incidentes, análisis forense, pentesting y soporte a cumplimiento ISO 27001, ENS y NIS2.",
     resumen:
-      "Un centro de operaciones de ciberseguridad a tu servicio: vigilancia continua, detección y respuesta. La seguridad como capacidad gestionada, no como gasto de urgencia.",
+      "Vigilamos tus ordenadores, correo, cuentas y nube de forma continua y respondemos si hay un ataque. Para que un virus o un robo de datos no pare tu empresa.",
     intro: [
-      "La operación de una empresa hoy combina equipos, nube, proveedores y personas que trabajan desde cualquier sitio. Eso amplía la superficie de ataque y la complejidad.",
+      "Una pyme de quince personas también es un objetivo: basta un correo falso, una contraseña reutilizada o un ordenador sin actualizar para que te bloqueen los equipos o te roben datos de clientes.",
+      "Hoy cualquier empresa trabaja con ordenadores, nube, proveedores y personas que se conectan desde cualquier sitio. Cuantos más accesos, más puertas para un ataque.",
       "La ciberseguridad efectiva exige capacidad permanente, no acciones puntuales. Por eso ofrecemos un Centro Extendido de Operaciones de Ciberseguridad (SOC): plataforma, automatización y analistas que vigilan tu empresa de forma continua.",
     ],
     bloques: [],
@@ -281,7 +302,7 @@ export const AREAS: Area[] = [
       ],
     },
     cierre:
-      "Catálogo de servicios: monitorización y detección, respuesta a incidentes, análisis forense, threat hunting, inteligencia de amenazas, ingeniería de ciberseguridad continua, pentesting programado e informes técnicos y para dirección. Con soporte a cumplimiento de ISO 27001, ENS y NIS2.",
+      "Para una pyme empezamos por lo básico: revisar qué tienes expuesto a internet, qué cuentas y equipos son vulnerables y qué hacer si mañana hay un incidente. A partir de ahí, vigilancia continua a la medida de tu empresa. Catálogo completo: monitorización y detección, respuesta a incidentes, análisis forense, threat hunting, inteligencia de amenazas, ingeniería de ciberseguridad continua, pentesting programado e informes técnicos y para dirección. Con soporte a cumplimiento de ISO 27001, ENS y NIS2.",
   },
   {
     slug: "ia-software-y-digital",

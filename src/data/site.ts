@@ -191,13 +191,13 @@ export const SERVICIOS: Servicio[] = [
     seoDescription:
       "Cuadro de mando financiero que entiendas, control de márgenes reales por producto o servicio y previsiones de tesorería para pymes de toda España.",
     resumen:
-      "Un cuadro de mando que entiendas. Control de márgenes reales y previsiones de liquidez para dormir tranquilo.",
+      "Una hoja al mes que te dice cuánto ganas de verdad, qué te deja cada producto y cuándo vas a ir justo de dinero.",
     intro: [
       "Facturar mucho y no ver el beneficio es una de las situaciones más frecuentes en una pyme. Casi siempre falta lo mismo: saber qué deja cada cosa que vendes y cuándo va a entrar y salir el dinero.",
       "Implantamos un control financiero a tu medida, sencillo de mantener, para que tomes decisiones con números y no a ciegas.",
     ],
     checks: [
-      "Cuadro de mando financiero mensual",
+      "Cuadro de mando mensual: una hoja con los números que importan",
       "Control de márgenes por producto/servicio",
       "Previsiones reales de tesorería",
     ],
@@ -222,8 +222,8 @@ export const SERVICIOS: Servicio[] = [
     ],
     checks: [
       "Planificación estratégica anual",
-      "Implementación de reuniones ejecutivas",
-      "Indicadores de gestión (KPIs)",
+      "Reuniones de dirección cortas que sí deciden",
+      "Indicadores (KPIs): pocos números que te dicen si vas bien",
     ],
     senales: [
       "Solo hay tiempo para apagar fuegos.",
@@ -245,7 +245,7 @@ export const SERVICIOS: Servicio[] = [
       "Recorremos tus procesos contigo, localizamos dónde se atasca el trabajo y fijamos estándares sencillos que el equipo pueda mantener.",
     ],
     checks: [
-      "Análisis de cuellos de botella",
+      "Detectar dónde se atasca el trabajo (cuellos de botella)",
       "Estandarización de la calidad",
       "Optimización de tiempos de entrega",
     ],

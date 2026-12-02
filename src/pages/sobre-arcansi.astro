@@ -31,6 +31,20 @@ import { VALORES } from "../data/site";
     </div>
   </section>
 
+  <section class="section field-paper facts" aria-labelledby="facts-t">
+    <div class="wrap">
+      <h2 id="facts-t" class="facts__t reveal">Arcansi en pocas palabras</h2>
+      <dl class="facts__list">
+        <div><dt>Qué es</dt><dd>Un grupo de consultoría para dirigentes de pymes y empresas familiares. La razón social es ARCANSI GESTIÓN, S.L.</dd></div>
+        <div><dt>Para quién</dt><dd>Dueños y equipos directivos de pymes de 10 a 80 personas que han crecido más rápido que su organización: industria, talleres, distribución, hostelería, comercio y servicios.</dd></div>
+        <div><dt>Qué hace</dt><dd>Consultoría en organización, finanzas, dirección, producción, compras y ventas. Además, como grupo: pactos de socios, protocolo familiar y mediación; seguros y previsión social; externalización de personal; ciberseguridad; IA, software y presencia digital.</dd></div>
+        <div><dt>Cómo trabaja</dt><dd>Escucha, diagnóstico por escrito, plan de acción a medida, ejecución junto al equipo y formación para que la empresa siga sola. Sin paquetes cerrados.</dd></div>
+        <div><dt>Dónde</dt><dd>Sede en Sant Quirze del Vallès (Barcelona). Trabaja con pymes de toda España.</dd></div>
+        <div><dt>Contacto</dt><dd><a href="mailto:consultoria@arcansi.com">consultoria@arcansi.com</a> · <a href="/contacto/">formulario</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
   <section class="section field-navy">
     <div class="wrap">
       <p class="end reveal">Nuestro trabajo termina cuando tu empresa tiene el orden necesario para funcionar de forma profesional, rentable y <span>sin depender necesariamente de ti.</span></p>
@@ -40,6 +54,13 @@ import { VALORES } from "../data/site";
 </Base>
 
 <style>
+  .facts__t { font-size: var(--step-3); color: var(--navy); margin-bottom: 2rem; }
+  .facts__list { margin: 0; display: grid; border-top: 2px solid var(--navy); }
+  .facts__list div { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--paper-edge); }
+  .facts__list dt { font-weight: 700; color: var(--navy); }
+  .facts__list dd { margin: 0; color: var(--ink); max-width: 70ch; }
+  .facts__list a { color: var(--navy); font-weight: 600; }
+  @media (max-width: 700px) { .facts__list div { grid-template-columns: 1fr; gap: .3rem; } }
   .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: start; }
   .about__text { display: grid; gap: 1.5rem; font-size: var(--step-1); line-height: 1.55; max-width: 44ch; }
   .about__strong { font-weight: 700; color: var(--navy); }

@@ -14,6 +14,15 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const path = Astro.url.pathname;
 const fullTitle = path === "/" ? title : `${title} · Arcansi`;
 
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#web`,
+  name: "Arcansi",
+  url: `${SITE.url}/`,
+  inLanguage: "es-ES",
+  publisher: { "@id": `${SITE.url}/#arcansi` },
+};
 const org = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -29,7 +38,14 @@ const org = {
   description: SITE.description,
   areaServed: { "@type": "Country", name: "España" },
   knowsLanguage: "es",
-  slogan: "Consultoría pragmática para dirigentes de pymes",
+  slogan: "Hemos estado exactamente donde estás tú ahora.",
+  alternateName: "Grupo Arcansi",
+  knowsAbout: [
+    "Consultoría para pymes", "Empresa familiar", "Relevo generacional", "Protocolo familiar", "Pacto de socios",
+    "Mediación mercantil", "Control financiero", "Organización empresarial", "Dirección estratégica", "Seguros para empresas",
+    "Previsión social empresarial", "Externalización de personal", "Ciberseguridad para pymes", "Inteligencia artificial para empresas", "Software a medida",
+  ],
+  audience: { "@type": "BusinessAudience", name: "Dirigentes de pymes y empresas familiares" },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Consultoría y servicios para pymes",
@@ -72,7 +88,7 @@ const org = {
     <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <script is:inline>document.documentElement.classList.add("js");</script>
-    <script type="application/ld+json" set:html={JSON.stringify([org, ...schema])} />
+    <script type="application/ld+json" set:html={JSON.stringify([org, website, ...schema])} />
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
