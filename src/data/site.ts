@@ -2,6 +2,7 @@ export const SITE = {
   name: "Arcansi",
   url: "https://arcansi.com",
   email: "consultoria@arcansi.com",
+  builder: { name: "liriacrea.com", url: "https://liriacrea.com" },
   tagline: "Consultoría para dirigentes de pymes",
   description:
     "Consultoría para dirigentes de pymes de toda España. Ordenamos estructura, finanzas, procesos, compras y ventas, y completamos con servicios legales, seguros, personal, ciberseguridad y tecnología.",
