@@ -29,6 +29,26 @@ export const PERFIL = {
   ],
 };
 
+export type Necesidad = { t: string; d: string; href: string; tipo: "Consultoría" | "Servicio" };
+/** Entrada por necesidad: el dirigente busca su problema, no nuestro catálogo. */
+export const NECESIDADES: Necesidad[] = [
+  { t: "Crezco, pero sin control", d: "Todo pasa por ti y no sabes si ganas dinero.", href: "/consultoria/organizacion-empresarial/", tipo: "Consultoría" },
+  { t: "Facturo y no veo beneficio", d: "Márgenes, tesorería y un cuadro de mando que entiendas.", href: "/consultoria/control-financiero/", tipo: "Consultoría" },
+  { t: "Socios o familia en la empresa", d: "Pactos de socios, protocolo familiar y mediación.", href: "/servicios/legal-y-mediacion/", tipo: "Servicio" },
+  { t: "Preparar el relevo", d: "Sucesión ordenada y protección de los socios.", href: "/servicios/seguros-y-prevision-social/", tipo: "Servicio" },
+  { t: "Me falta gente", d: "Profesionales externalizados, sin engordar la plantilla.", href: "/servicios/externalizacion-de-personal/", tipo: "Servicio" },
+  { t: "Proteger y digitalizar", d: "Ciberseguridad, IA, software y web.", href: "/servicios/ciberseguridad/", tipo: "Servicio" },
+];
+
+export const FAQ_HOME = [
+  { q: "¿Para qué tipo de empresa es Arcansi?", a: "Para pymes y empresas familiares de cualquier sector (industria, taller, distribución, hostelería, servicios o comercio) cuyo dirigente siente que la empresa ha crecido más rápido que su organización." },
+  { q: "¿En qué se diferencia de una consultora tradicional?", a: "Quienes te acompañamos hemos dirigido empresas. Y, como grupo, además de ordenar la empresa ejecutamos lo que haga falta (pactos de socios, seguros, personal, ciberseguridad o tecnología) con un solo interlocutor." },
+  { q: "¿Cómo empezamos?", a: "Con una conversación sin compromiso. Después visitamos tu empresa y te entregamos un diagnóstico por escrito. Solo si creemos que podemos ayudarte te presentamos una propuesta." },
+  { q: "¿Cuánto cuesta?", a: "Depende de lo que necesite tu empresa, por eso no vendemos paquetes cerrados. Tras el diagnóstico recibes una propuesta con alcance, plazos y precio cerrados antes de empezar." },
+  { q: "¿Trabajáis en toda España?", a: "Sí. Combinamos el trabajo en tu empresa con el que hacemos desde nuestro despacho, en cualquier punto de España." },
+  { q: "¿Cuándo termina vuestra colaboración?", a: "Cuando tú decidas. Nuestro objetivo es que tu equipo y tú podáis seguir solos; si lo pides, hacemos seguimiento." },
+];
+
 export type Paso = { n: string; titulo: string; texto: string };
 /** Un único camino: la consultoría ordena y el grupo ejecuta. */
 export const CAMINO: Paso[] = [

@@ -3,13 +3,14 @@ import Base from "../layouts/Base.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Logo from "../components/Logo.astro";
 import Diagnostico from "../components/Diagnostico.astro";
-import { SITE, SITUACIONES, SERVICIOS, AREAS, PERFIL, VALORES } from "../data/site";
+import { SITE, SITUACIONES, SERVICIOS, AREAS, PERFIL, VALORES, NECESIDADES, FAQ_HOME } from "../data/site";
 
 const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
 ---
 <Base
-  title="Arcansi · Consultoría para dirigentes de pymes"
-  description={SITE.description}
+  title="Consultoría para pymes y empresas familiares | Arcansi"
+  description="Consultoría para dirigentes de pymes y empresas familiares en toda España: organización, finanzas, relevo generacional y, como grupo, legal, seguros, personal, ciberseguridad y tecnología."
+  schema={[{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ_HOME.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]}
 >
   <!-- ═══ PORTADA ═══ -->
   <section class="hero field-navy" id="hero" aria-labelledby="hero-title">
@@ -58,7 +59,7 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
       <ul class="wrap">
         {[
           { href: "#consultoria", t: "Consultoría", d: "Ordenamos tu empresa" },
-          { href: "#servicios", t: "Servicios", d: "Legal, seguros, personal, ciber y digital" },
+          { href: "#servicios", t: "Servicios", d: "Legal, seguros, personal y digital" },
           { href: "#diagnostico", t: "Haz el test", d: "10 preguntas, 1 minuto" },
           { href: "#contacto", t: "Hablemos", d: "Sin compromiso" },
         ].map((d, i) => (
@@ -103,7 +104,33 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
           ))}
         </ul>
         <p class="perfil__close reveal">Si te ves aquí, no eres el único. Y tiene solución.</p>
+        <div class="perfil__actions reveal">
+          <a href="#diagnostico" class="stamp">Haz el test (1 minuto)
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#necesidades" class="perfil__link">O dinos qué te preocupa</a>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══ POR NECESIDAD ═══ -->
+  <section class="section field-navy needs" id="necesidades" aria-labelledby="needs-title">
+    <div class="wrap">
+      <header class="needs__head">
+        <h2 id="needs-title" class="reveal">¿Qué te preocupa hoy?</h2>
+        <p class="lede muted reveal">Empieza por tu problema, no por nuestro catálogo. Te llevamos a lo que lo resuelve.</p>
+      </header>
+      <ul class="needs__grid">
+        {NECESIDADES.map((n) => (
+          <li class="reveal"><a class="need" href={n.href}>
+            <span class="need__tipo label">{n.tipo}</span>
+            <span class="need__t">{n.t}</span>
+            <span class="need__d">{n.d}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -202,6 +229,21 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
     <div class="band__copy wrap">
       <p class="band__quote">Trabajamos contigo en tu negocio, <span>no desde una presentación.</span></p>
       <span class="rubber band__stamp" aria-hidden="true">A pie de taller</span>
+    </div>
+  </section>
+
+  <!-- ═══ PREGUNTAS FRECUENTES ═══ -->
+  <section class="section field-paper faqh" aria-labelledby="faqh-title">
+    <div class="wrap faqh__inner">
+      <h2 id="faqh-title" class="faqh__title reveal">Lo que nos preguntan antes de empezar</h2>
+      <div>
+        {FAQ_HOME.map((f) => (
+          <details class="faqh__item">
+            <summary>{f.q}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -567,6 +609,45 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
   .perfil__list { margin: 1.5rem 0; }
   .perfil__close { font-weight: 700; color: var(--navy); }
   @media (max-width: 900px) { .perfil__grid { grid-template-columns: 1fr; } }
+  /* ── Puertas: misma altura ── */
+  .hero__doors li { display: flex; }
+  .hero__doors .door { flex: 1; }
+  /* ── Perfil: acciones ── */
+  .perfil__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.5rem; }
+  .perfil__link { font-weight: 700; color: var(--navy); }
+  .perfil__list { font-size: 1.02rem; }
+  /* ── Por necesidad ── */
+  .needs__head { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; align-items: end; margin-bottom: 2.5rem; }
+  .needs__head h2 { font-size: var(--step-3); color: #fff; }
+  .needs__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .needs__grid li { display: flex; }
+  .need { position: relative; flex: 1; display: grid; align-content: start; gap: .45rem; padding: 1.4rem 3rem 1.4rem 1.4rem; border-radius: 14px; text-decoration: none;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(233,238,246,.2); transition: background-color .25s, transform .35s var(--ease-out); }
+  .need__tipo { justify-self: start; font-size: .78rem; color: var(--gold); }
+  .need__t { font-family: var(--font-display); font-size: var(--step-1); color: #fff; line-height: 1.15; }
+  .need__d { color: var(--on-navy-soft); font-size: .95rem; }
+  .need svg { position: absolute; right: 1.1rem; top: 1.4rem; width: 1.3rem; height: 1.3rem; color: var(--gold); transition: transform .35s var(--ease-out); }
+  .need:hover, .need:focus-visible { background: #fff; transform: translateY(-3px); }
+  .need:hover .need__t { color: var(--navy); }
+  .need:hover .need__d { color: var(--ink-soft); }
+  .need:hover svg { transform: translateX(4px); color: var(--gold-press); }
+  @media (max-width: 980px) { .needs__head { grid-template-columns: 1fr; } .needs__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .needs__grid { grid-template-columns: 1fr; } }
+  /* ── Cabeceras de sección en dos columnas: menos vacío ── */
+  .svcs .head, .grp .head { grid-template-columns: 1fr 1fr; align-items: end; column-gap: 3rem; }
+  .svcs .head .lede, .grp .head .lede { max-width: 48ch; }
+  @media (max-width: 900px) { .svcs .head, .grp .head { grid-template-columns: 1fr; } }
+  /* ── Preguntas frecuentes ── */
+  .faqh__inner { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem 4rem; }
+  .faqh__title { font-size: var(--step-3); color: var(--navy); max-width: 14ch; }
+  .faqh__item { border-top: 1px solid var(--paper-edge); }
+  .faqh__item:last-child { border-bottom: 1px solid var(--paper-edge); }
+  .faqh__item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; padding: 1.2rem 0; font-weight: 700; font-size: var(--step-1); color: var(--navy); }
+  .faqh__item summary::-webkit-details-marker { display: none; }
+  .faqh__item summary svg { width: 1.3rem; height: 1.3rem; flex: 0 0 auto; color: var(--gold-press); transition: transform .35s var(--ease-out); }
+  .faqh__item[open] summary svg { transform: rotate(45deg); }
+  .faqh__item p { padding: 0 0 1.3rem; color: var(--ink-soft); max-width: 62ch; }
+  @media (max-width: 800px) { .faqh__inner { grid-template-columns: 1fr; } }
   /* ── Carrusel ── */
   .carousel { position: relative; }
   .carousel__track { position: relative; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,28,67,.55); }

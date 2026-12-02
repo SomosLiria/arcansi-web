@@ -82,7 +82,7 @@ main p a:hover, .muted a:hover { background-size: 0 1px; background-position: 10
 ::-webkit-scrollbar-thumb:hover { background: var(--navy); }
 .field-deep { background: var(--navy-deep); color: var(--on-navy); }
 .field-paper { background: var(--paper); color: var(--ink); }
-.section { padding-block: clamp(5rem, 12vw, 10rem) clamp(4rem, 9vw, 8rem); position: relative; overflow-x: clip; }
+.section { padding-block: clamp(4rem, 8vw, 6.5rem) clamp(3.5rem, 7vw, 5.5rem); position: relative; overflow-x: clip; }
 main { overflow-x: clip; }
 .lede { font-size: var(--step-1); line-height: 1.45; max-width: 38ch; }
 .measure { max-width: 66ch; }
@@ -181,3 +181,6 @@ main { overflow-x: clip; }
   background: var(--gold); border-radius: 1px; animation: tw-blink .7s steps(1) infinite;
 }
 @keyframes tw-blink { 50% { opacity: 0; } }
+
+/* Dos secciones del mismo fondo seguidas: sin doble hueco */
+.field-paper + .field-paper { padding-top: clamp(1rem, 3vw, 2.5rem); }
