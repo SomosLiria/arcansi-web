@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import ContactForm from "../components/ContactForm.astro";
 import Logo from "../components/Logo.astro";
 import Diagnostico from "../components/Diagnostico.astro";
-import { SITE, SITUACIONES, SERVICIOS, AREAS, PERFIL, CAMINO, VALORES } from "../data/site";
+import { SITE, SITUACIONES, SERVICIOS, AREAS, PERFIL, VALORES } from "../data/site";
 
 const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
 ---
@@ -57,9 +57,9 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
     <nav class="hero__doors" aria-label="Por dónde empezar">
       <ul class="wrap">
         {[
-          { href: "#te-reconoces", t: "¿Te reconoces?", d: "El perfil y las situaciones típicas" },
+          { href: "#consultoria", t: "Consultoría", d: "Ordenamos tu empresa" },
+          { href: "#servicios", t: "Servicios", d: "Legal, seguros, personal, ciber y digital" },
           { href: "#diagnostico", t: "Haz el test", d: "10 preguntas, 1 minuto" },
-          { href: "#como-te-ayudamos", t: "Cómo te ayudamos", d: "Del diagnóstico a la acción" },
           { href: "#contacto", t: "Hablemos", d: "Sin compromiso" },
         ].map((d, i) => (
           <li><a href={d.href} class:list={["door", { "door--gold": i === 3 }]}>
@@ -75,11 +75,24 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
   <!-- ═══ PERFIL: ¿te reconoces? ═══ -->
   <section class="section field-paper perfil" id="te-reconoces" aria-labelledby="perfil-title">
     <div class="wrap perfil__grid">
-      <figure class="perfil__img reveal">
-        <img src="/img/restaurante-plano-sala.webp" srcset="/img/restaurante-plano-sala-900.webp 900w, /img/restaurante-plano-sala.webp 1536w" sizes="(max-width: 900px) 100vw, 50vw"
-          width="1536" height="1024" loading="lazy" decoding="async"
-          alt="El dueño de un restaurante explica a dos camareros el plano de la sala antes del servicio" />
-      </figure>
+      <div class="carousel reveal" aria-roledescription="carrusel" aria-label="Empresas como la tuya">
+        <div class="carousel__track">
+          {[
+            { img: "restaurante-plano-sala", alt: "El dueño de un restaurante explica a dos camareros el plano de la sala antes del servicio", cap: "Restauración: todo pasa por el dueño." },
+            { img: "almacen-naranjas", alt: "Una consultora revisa con el responsable de un almacén de cítricos los albaranes junto a las cajas de naranjas", cap: "Distribución: los números, a pie de almacén." },
+            { img: "carpinteria-revision", alt: "Una carpintera compara una muestra de barniz con una puerta de roble mientras el dueño del taller observa", cap: "Taller: oficio de sobra, falta estructura." },
+          ].map((f, i) => (
+            <figure class:list={["carousel__slide", { "is-on": i === 0 }]} aria-hidden={i === 0 ? "false" : "true"}>
+              <img src={`/img/${f.img}.webp`} srcset={`/img/${f.img}-900.webp 900w, /img/${f.img}.webp 1536w`} sizes="(max-width: 900px) 100vw, 50vw"
+                width="1536" height="1024" loading={i === 0 ? "eager" : "lazy"} decoding="async" alt={f.alt} />
+              <figcaption>{f.cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="carousel__dots">
+          {[0, 1, 2].map((i) => <button type="button" class:list={["carousel__dot", { "is-on": i === 0 }]} aria-label={`Ver imagen ${i + 1}`}></button>)}
+        </div>
+      </div>
       <div class="perfil__copy">
         <p class="label perfil__eyebrow reveal">¿Te reconoces?</p>
         <h2 id="perfil-title" class="reveal">{PERFIL.titulo}</h2>
@@ -91,6 +104,32 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
         </ul>
         <p class="perfil__close reveal">Si te ves aquí, no eres el único. Y tiene solución.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONSULTORÍA ═══ -->
+  <section class="section field-paper svcs" id="consultoria" aria-labelledby="serv-title">
+    <div class="wrap">
+      <header class="head">
+        <h2 id="serv-title" class="reveal">Consultoría para quien dirige la empresa</h2>
+        <p class="lede muted reveal">Trabajamos con el dueño o el equipo directivo, sobre las seis áreas que deciden si una pyme funciona sin ti. Cada empresa es diferente. No vendemos paquetes cerrados ni soluciones mágicas: trabajamos sobre lo que de verdad necesitas.</p>
+      </header>
+      <ul class="svcs__grid">
+        {SERVICIOS.map((s) => (
+          <li class="folio svcs__card reveal">
+            <span class="label svcs__tab">{s.lomo}</span>
+            <h3><a href={`/consultoria/${s.slug}/`}>{s.nombre}</a></h3>
+            <p>{s.resumen}</p>
+            <ul class="checks">
+              {s.checks.map((c) => (
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>{c}</li>
+              ))}
+            </ul>
+            <span class="svcs__go" aria-hidden="true">Ver área <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </li>
+        ))}
+      </ul>
+      <p class="aux reveal"><a class="label" href="/consultoria/">Ver toda la consultoría →</a></p>
     </div>
   </section>
 
@@ -131,37 +170,26 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
 
   <Diagnostico />
 
-  <!-- ═══ CÓMO TE AYUDAMOS: un solo camino ═══ -->
-  <section class="section field-paper camino" id="como-te-ayudamos" aria-labelledby="camino-title">
+  <!-- ═══ SERVICIOS DEL GRUPO ═══ -->
+  <section class="section field-paper grp" id="servicios" aria-labelledby="grp-title">
     <div class="wrap">
-      <header class="head camino__head">
-        <h2 id="camino-title" class="reveal">Cómo te ayudamos: un solo camino, un solo interlocutor</h2>
-        <p class="lede muted reveal">La consultoría ordena tu empresa. Cuando hace falta ejecutar, lo hace el propio grupo. No tienes que coordinar a nadie.</p>
+      <header class="head">
+        <h2 id="grp-title" class="reveal">Todo lo demás que preocupa a un dirigente, en el mismo sitio</h2>
+        <p class="lede muted reveal">Arcansi es hoy un grupo. La consultoría es el centro; alrededor, servicios propios para blindar a los socios, proteger la empresa, reforzar el equipo y ejecutar en tecnología. Un solo interlocutor, el mismo criterio.</p>
       </header>
-      <div class="camino__grid">
-        <figure class="camino__img reveal">
-          <img src="/img/almacen-naranjas.webp" srcset="/img/almacen-naranjas-900.webp 900w, /img/almacen-naranjas.webp 1536w" sizes="(max-width: 980px) 100vw, 42vw"
-            width="1536" height="1024" loading="lazy" decoding="async"
-            alt="Una consultora revisa con el responsable de un almacén de cítricos los albaranes junto a las cajas de naranjas al amanecer" />
-          <figcaption>A pie de almacén, con tus números en la mano.</figcaption>
-        </figure>
-        <ol class="camino__steps">
-          {CAMINO.map((p, i) => (
-            <li class="camino__step reveal">
-              <span class="camino__n">{p.n}</span>
-              <div>
-                <h3>{p.titulo}</h3>
-                <p>{p.texto}</p>
-                {i === 1 && <p class="camino__chips">{SERVICIOS.map((x) => <a href={`/consultoria/${x.slug}/`}>{x.lomo}</a>)}</p>}
-                {i === 2 && <p class="camino__chips">{AREAS.map((x) => <a href={`/servicios/${x.slug}/`}>{x.lomo}</a>)}</p>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <p class="aux reveal"><a class="label" href="/como-te-ayudamos/">Ver todo lo que hacemos →</a></p>
+      <ul class="grp__row">
+        {AREAS.map((s) => (
+          <li class="reveal"><a class="grp__item" href={`/servicios/${s.slug}/`}>
+            <span class="label grp__tab">{s.lomo}</span>
+            <span class="grp__name">{s.nombre}</span>
+            <span class="grp__sum">{s.resumen}</span>
+          </a></li>
+        ))}
+      </ul>
+      <p class="aux reveal"><a class="label" href="/servicios/">Ver todos los servicios →</a></p>
     </div>
   </section>
+
 
   <!-- ═══ BANDA: en tu empresa, no en una presentación ═══ -->
   <section class="band" aria-label="Trabajamos en tu empresa">
@@ -291,6 +319,30 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
       b.setAttribute("aria-expanded", String(on));
     });
   });
+
+  // Carrusel del perfil: fundido suave, puntos y pausa al pasar el ratón
+  document.querySelectorAll<HTMLElement>(".carousel").forEach((c) => {
+    const slides = [...c.querySelectorAll<HTMLElement>(".carousel__slide")];
+    const dots = [...c.querySelectorAll<HTMLButtonElement>(".carousel__dot")];
+    let i = 0, timer = 0;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => { s.classList.toggle("is-on", k === i); s.setAttribute("aria-hidden", String(k !== i)); });
+      dots.forEach((d, k) => d.classList.toggle("is-on", k === i));
+    };
+    const play = () => { if (!reduce) timer = window.setInterval(() => show(i + 1), 5000); };
+    const stop = () => window.clearInterval(timer);
+    dots.forEach((d, k) => d.addEventListener("click", () => { stop(); show(k); play(); }));
+    c.addEventListener("pointerenter", stop); c.addEventListener("pointerleave", play);
+    play();
+  });
+
+  if (!reduce) {
+    gsap.from(".svcs__card", {
+      y: 40, duration: 1, ease: "expo.out", stagger: 0.06, clearProps: "y",
+      scrollTrigger: { trigger: ".svcs__grid", start: "top 85%" },
+    });
+  }
 
   // Tarjetas de servicio: inclinación 3D y reflejo que siguen al cursor
   if (!reduce && matchMedia("(hover: hover)").matches) {
@@ -515,6 +567,18 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
   .perfil__list { margin: 1.5rem 0; }
   .perfil__close { font-weight: 700; color: var(--navy); }
   @media (max-width: 900px) { .perfil__grid { grid-template-columns: 1fr; } }
+  /* ── Carrusel ── */
+  .carousel { position: relative; }
+  .carousel__track { position: relative; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,28,67,.55); }
+  .carousel__slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s var(--ease-out); }
+  .carousel__slide.is-on { opacity: 1; }
+  .carousel__slide img { width: 100%; height: 100%; object-fit: cover; }
+  .carousel__slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem 1.2rem 1rem; color: #fff; font-weight: 600;
+    background: linear-gradient(transparent, rgba(0,20,48,.8)); }
+  .carousel__dots { display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; }
+  .carousel__dot { width: 2.2rem; height: .4rem; padding: 0; border: 0; border-radius: 99px; background: rgba(0,28,67,.18); cursor: pointer; transition: background-color .3s; }
+  .carousel__dot.is-on { background: var(--gold-press); }
+  .carousel__dot:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   /* ── Camino ── */
   .camino__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
   .camino__img { position: sticky; top: calc(var(--tab-h) + 2rem); }

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import Shelf from "../../components/Shelf.astro";
 import { SITE, AREAS } from "../../data/site";
 
 const schema = [
@@ -23,6 +24,10 @@ const schema = [
   <PageHero title="Servicios del grupo Arcansi" lomo="Servicios" crumbs={[{ href: "/servicios/", label: "Servicios" }]}>
     <p>La consultoría ordena tu empresa. Alrededor de ella, el grupo resuelve lo que más preocupa a quien dirige una pyme: los socios, la protección, el equipo, la seguridad y la tecnología. Un solo interlocutor, el mismo criterio.</p>
   </PageHero>
+
+  <Shelf title="Tu archivo de servicios" text="Saca el archivador que necesites. Cada uno es un servicio propio del grupo, listo para ejecutar lo que tu empresa necesita."
+    items={AREAS.map((a) => ({ slug: a.slug, lomo: a.lomo, nombre: a.nombre, resumen: a.resumen, href: `/servicios/${a.slug}/`,
+      checks: (a.bloques.length ? a.bloques.map((b) => b.titulo) : (a.fichas?.items ?? []).map((f) => f.t)).slice(0, 4) }))} />
 
   <section class="section field-paper">
     <div class="wrap">

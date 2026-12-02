@@ -8,8 +8,9 @@ export const SITE = {
 };
 
 export const NAV = [
-  { href: "/situaciones/", label: "¿Te reconoces?" },
-  { href: "/como-te-ayudamos/", label: "Cómo te ayudamos" },
+  { href: "/consultoria/", label: "Consultoría" },
+  { href: "/servicios/", label: "Servicios" },
+  { href: "/situaciones/", label: "Situaciones" },
   { href: "/sobre-arcansi/", label: "Sobre Arcansi" },
 ];
 

@@ -9,17 +9,12 @@ const nombre = (slug: string) => SERVICIOS.find((s) => s.slug === slug)!;
   title="¿Te reconoces? El dirigente de pyme que ha crecido sin estructura"
   description="Facturar sin beneficio, una empresa que depende del dueño, conflictos entre socios, un equipo que no responde. Situaciones reales de pymes y cómo se ordenan."
 >
-  <PageHero title={PERFIL.titulo} lomo="¿Te reconoces?" crumbs={[{ href: "/situaciones/", label: "¿Te reconoces?" }]}>
+  <PageHero title={PERFIL.titulo} lomo="Situaciones" crumbs={[{ href: "/situaciones/", label: "Situaciones" }]}>
     {PERFIL.texto.map((t) => <p>{t}</p>)}
   </PageHero>
 
   <section class="section field-paper perfil">
     <div class="wrap perfil__grid">
-      <figure class="perfil__img reveal">
-        <img src="/img/carpinteria-revision.webp" srcset="/img/carpinteria-revision-900.webp 900w, /img/carpinteria-revision.webp 1536w" sizes="(max-width: 900px) 100vw, 50vw"
-          width="1536" height="1024" loading="lazy" decoding="async"
-          alt="Una carpintera compara una muestra de barniz con una puerta de roble mientras el dueño del taller observa" />
-      </figure>
       <div>
         <h2 class="perfil__t reveal">Así es el dirigente con el que trabajamos</h2>
         <ul class="perfil__list reveal">{PERFIL.rasgos.map((x) => <li>{x}</li>)}</ul>
@@ -52,7 +47,7 @@ const nombre = (slug: string) => SERVICIOS.find((s) => s.slug === slug)!;
 
 <style>
   .perfil { padding-bottom: 0; }
-  .perfil__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .perfil__grid { display: grid; grid-template-columns: 1fr; max-width: 62ch; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .perfil__img { margin: 0; }
   .perfil__img img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 30px 60px -30px rgba(0,28,67,.55); }
   .perfil__t { font-size: var(--step-2); color: var(--navy); margin-bottom: 1.2rem; }

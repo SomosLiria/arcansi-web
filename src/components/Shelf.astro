@@ -1,10 +1,12 @@
 ---
 // Estantería de archivadores: cada lomo es un servicio. Al pulsarlo sube y abre su ficha.
 import { SERVICIOS } from "../data/site";
-interface Props { title?: string; text?: string; }
+type Item = { slug: string; lomo: string; nombre: string; resumen: string; checks: string[]; href: string };
+interface Props { title?: string; text?: string; items?: Item[]; }
 const {
-  title = "Tu archivo de servicios",
+  title = "Tu archivo de consultoría",
   text = "Saca el archivador que necesites. Cada uno es un área de tu empresa que ponemos en orden.",
+  items = SERVICIOS.map((s) => ({ ...s, href: `/consultoria/${s.slug}/` })),
 } = Astro.props;
 ---
 <section class="section field-navy shelf" aria-labelledby="shelf-title">
@@ -15,7 +17,7 @@ const {
     </header>
     <div class="shelf__body">
       <div class="shelf__row" role="tablist" aria-label="Servicios" aria-orientation="horizontal">
-        {SERVICIOS.map((s, i) => (
+        {items.map((s, i) => (
           <button class="spine shelf__spine" role="tab" id={`tab-${s.slug}`} aria-controls={`panel-${s.slug}`}
             aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>
             <span class="spine__ring" aria-hidden="true"></span>
@@ -24,7 +26,7 @@ const {
         ))}
       </div>
       <div class="shelf__panels">
-        {SERVICIOS.map((s, i) => (
+        {items.map((s, i) => (
           <article class="glass shelf__panel" role="tabpanel" id={`panel-${s.slug}`} aria-labelledby={`tab-${s.slug}`} hidden={i !== 0}>
             <span class="label shelf__tag">{s.lomo}</span>
             <h3>{s.nombre}</h3>
@@ -34,8 +36,8 @@ const {
                 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>{c}</li>
               ))}
             </ul>
-            <a class="stamp" href={`/consultoria/${s.slug}/`}>
-              Ver {s.nombre.toLowerCase()}
+            <a class="stamp" href={s.href}>
+              Ver {s.nombre.split(":")[0].toLowerCase()}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
           </article>
