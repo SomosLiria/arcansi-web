@@ -44,7 +44,7 @@ Marca con [x] cuando se publique.
 - [x] Mi empresa depende de mí: 7 señales y cómo empezar a soltar
 - [x] Facturo mucho pero no gano dinero
 - [x] Protocolo familiar en una pyme
-- [ ] Relevo generacional en una pyme pequeña: por dónde empezar
+- [x] Relevo generacional en una pyme pequeña: por dónde empezar
 - [ ] Pacto de socios: qué debe incluir y cuándo firmarlo
 - [ ] Conflicto entre hermanos socios: cómo ordenarlo sin romper la familia
 - [ ] Cómo calcular el margen real de cada producto o servicio
