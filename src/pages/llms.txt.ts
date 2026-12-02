@@ -11,7 +11,7 @@ export async function GET() {
 
 Lema: "Hemos estado exactamente donde estás tú ahora." Equipo con experiencia real dirigiendo empresas (ingeniería, finanzas, ventas y dirección).
 
-Cliente ideal: dueño o socio de una pyme o empresa familiar de 10 a 80 personas (industria, talleres, distribución, hostelería, comercio, servicios) que ha crecido más rápido que su organización: todo pasa por él, factura más pero no sabe qué gana, tiene socios o familia en la empresa o prepara un relevo generacional.
+Cliente ideal: dueño o socio de una pyme o empresa familiar de 5 a 80 personas (industria, talleres, distribución, hostelería, comercio, servicios) que ha crecido más rápido que su organización: todo pasa por él, factura más pero no sabe qué gana, tiene socios o familia en la empresa o prepara un relevo generacional.
 
 Cómo trabaja: conversación sin compromiso, visita y diagnóstico por escrito, propuesta con alcance, plazos y precio cerrados, ejecución junto al equipo y formación para que la empresa siga sola. Ámbito: toda España. Contacto: ${SITE.email} · ${u("/contacto/")}
 

@@ -4,7 +4,7 @@ Instrucciones para quien escriba un artículo (persona o agente automático). Se
 
 ## Para quién escribimos
 
-Dirigentes de pyme y empresa familiar (10-80 personas) que han crecido sin estructura: todo pasa por ellos, facturan y no saben qué ganan, tienen socios o familia en la empresa, o preparan un relevo. Leen en el móvil, tienen poco tiempo y desconfían de los consultores "de PowerPoint".
+Dirigentes de pyme y empresa familiar (5-80 personas) que han crecido sin estructura: todo pasa por ellos, facturan y no saben qué ganan, tienen socios o familia en la empresa, o preparan un relevo. Leen en el móvil, tienen poco tiempo y desconfían de los consultores "de PowerPoint".
 
 ## Tono
 
