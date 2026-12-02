@@ -1,0 +1,142 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { SITE, SERVICIOS, AREAS } from "../../data/site";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p, all: posts } }));
+}
+const { p, all } = Astro.props;
+const { Content, headings } = await render(p);
+const d = p.data;
+const url = `${SITE.url}/blog/${p.id}/`;
+const fecha = (x: Date) => x.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+
+// Enlaces a la oferta relacionada (consultoría o servicio) por su ruta
+const catalogo = [
+  ...SERVICIOS.map((s) => ({ href: `/consultoria/${s.slug}/`, nombre: s.nombre, lomo: s.lomo })),
+  ...AREAS.map((a) => ({ href: `/servicios/${a.slug}/`, nombre: a.nombre, lomo: a.lomo })),
+];
+const relacionados = d.related.map((h) => catalogo.find((c) => c.href === h)).filter(Boolean) as typeof catalogo;
+const otros = all.filter((x) => x.id !== p.id).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 2);
+const toc = headings.filter((h) => h.depth === 2);
+
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: d.title,
+    description: d.description,
+    image: `${SITE.url}${d.image}`,
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    author: { "@type": "Organization", name: "Arcansi", url: SITE.url },
+    publisher: { "@id": `${SITE.url}/#arcansi` },
+    mainEntityOfPage: url,
+    keywords: d.keywords.join(", "),
+    articleSection: d.category,
+    inLanguage: "es-ES",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE.url}/` },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE.url}/blog/` },
+      { "@type": "ListItem", position: 3, name: d.title, item: url },
+    ],
+  },
+];
+---
+<Base title={d.title} description={d.description} schema={schema}>
+  <PageHero title={d.title} lomo={d.category} crumbs={[{ href: "/blog/", label: "Blog" }, { href: url, label: d.category }]}>
+    <p>{d.description}</p>
+    <p class="meta"><time datetime={d.date.toISOString()}>{fecha(d.date)}</time> · Equipo Arcansi</p>
+  </PageHero>
+
+  <section class="section field-paper">
+    <div class="wrap art">
+      <figure class="art__img">
+        <img src={d.image} alt={d.imageAlt} width="1536" height="1024" decoding="async" />
+      </figure>
+      <div class="art__grid">
+        <aside class="art__side">
+          {toc.length > 2 && (
+            <nav class="art__toc" aria-label="En este artículo">
+              <p class="label">En este artículo</p>
+              <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          {relacionados.length > 0 && (
+            <div class="art__rel">
+              <p class="label">Cómo te ayudamos con esto</p>
+              <ul>{relacionados.map((r) => <li><a href={r.href}><span class="label">{r.lomo}</span>{r.nombre}</a></li>)}</ul>
+            </div>
+          )}
+        </aside>
+        <article class="prose">
+          <Content />
+          <div class="art__cta folio">
+            <p class="art__cta-t">¿Te has reconocido en este artículo?</p>
+            <p>Haz el test de 1 minuto o cuéntanos tu caso. Te diremos con sinceridad si podemos ayudarte.</p>
+            <p class="art__cta-a">
+              <a class="stamp" href="/#diagnostico">Hacer el test</a>
+              <a href="/contacto/">Cuéntanos tu situación</a>
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {otros.length > 0 && (
+    <section class="section field-paper more">
+      <div class="wrap">
+        <h2 class="more__t">Sigue leyendo</h2>
+        <ul class="more__list">
+          {otros.map((o) => (
+            <li><a href={`/blog/${o.id}/`}><span class="label">{o.data.category}</span><span>{o.data.title}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <CtaBand />
+</Base>
+
+<style>
+  .meta { font-size: .95rem; color: var(--on-navy-soft); }
+  .art__img { margin: 0 0 3rem; }
+  .art__img img { width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: 6px; }
+  .art__grid { display: grid; grid-template-columns: 17rem 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .art__side { position: sticky; top: calc(var(--tab-h) + 2rem); display: grid; gap: 2rem; }
+  .art__side .label { color: var(--navy); font-size: .95rem; margin-bottom: .6rem; }
+  .art__toc ol { margin: 0; padding-left: 1.1rem; display: grid; gap: .45rem; font-size: .95rem; }
+  .art__toc a { color: var(--ink-soft); }
+  .art__rel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .art__rel a { display: grid; gap: .2rem; padding: .8rem 1rem; background: #fff; border-radius: 8px; color: var(--navy); font-weight: 700; text-decoration: none; border: 1px solid var(--paper-edge); }
+  .art__rel a .label { color: var(--gold-press); font-size: .78rem; margin: 0; }
+  .art__rel a:hover { border-color: var(--gold-press); }
+  .prose { max-width: 68ch; font-size: 1.1rem; line-height: 1.7; color: var(--ink); }
+  .prose :global(h2) { font-size: var(--step-2); color: var(--navy); margin: 2.6rem 0 .9rem; line-height: 1.15; scroll-margin-top: calc(var(--tab-h) + 1.5rem); }
+  .prose :global(h3) { font-size: var(--step-1); color: var(--navy); margin: 1.8rem 0 .6rem; }
+  .prose :global(p) { margin: 0 0 1.1rem; }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 1.2rem; padding-left: 1.3rem; display: grid; gap: .4rem; }
+  .prose :global(strong) { color: var(--navy); }
+  .prose :global(a) { color: var(--navy); font-weight: 600; }
+  .prose :global(blockquote) { margin: 1.6rem 0; padding: 1rem 1.4rem; border-left: 4px solid var(--gold); background: #fff; font-family: var(--font-display); font-size: var(--step-1); color: var(--navy); }
+  .prose :global(blockquote p) { margin: 0; }
+  .art__cta { margin-top: 3rem; padding: 2rem; }
+  .art__cta-t { font-family: var(--font-display); font-size: var(--step-2); color: var(--navy); margin-bottom: .5rem; }
+  .art__cta-a { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 1rem; }
+  .more { padding-top: 0; }
+  .more__t { font-size: var(--step-2); color: var(--navy); margin-bottom: 1.2rem; }
+  .more__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .more__list a { display: grid; gap: .4rem; padding: 1.3rem; background: #fff; border-radius: 10px; text-decoration: none; color: var(--navy); font-family: var(--font-display); font-size: var(--step-1); border: 1px solid var(--paper-edge); }
+  .more__list .label { font-family: var(--font-label); font-size: .8rem; color: var(--gold-press); }
+  @media (max-width: 900px) { .art__grid { grid-template-columns: 1fr; } .art__side { position: static; } .more__list { grid-template-columns: 1fr; } }
+</style>

@@ -1,5 +1,5 @@
 ---
-// Autodiagnóstico de 8 preguntas. Se calcula en el navegador; no se envía nada.
+// Autodiagnóstico de 10 preguntas (Sí = señal de problema). Se calcula en el navegador; no se envía nada.
 import { SERVICIOS, AREAS } from "../data/site";
 const PREGUNTAS = [
   { q: "Si faltas una semana, ¿la empresa se resiente de verdad?", s: ["organizacion-empresarial"] },
@@ -8,10 +8,10 @@ const PREGUNTAS = [
   { q: "¿La tesorería te da sustos a final de mes?", s: ["control-financiero"] },
   { q: "¿Pasas más tiempo apagando fuegos que planificando?", s: ["gestion-y-direccion"] },
   { q: "¿Hay retrasos, retrabajos o mermas con frecuencia?", s: ["procesos-de-produccion"] },
-  { q: "¿Tienes material parado en el almacén y, a la vez, te falta lo urgente?", s: ["logistica-y-compras"] },
+  { q: "¿Tienes género o material parado y, a la vez, te falta lo urgente?", s: ["logistica-y-compras"] },
   { q: "¿Haces descuentos por miedo a perder clientes?", s: ["estrategia-comercial"] },
-  { q: "¿Hay algo escrito sobre qué pasa si un socio se va, falta o hay que preparar el relevo?", s: ["legal-y-mediacion", "seguros-y-prevision-social"] },
-  { q: "Si mañana os bloquean los ordenadores o roban datos, ¿no sabríais qué hacer?", s: ["ciberseguridad"] },
+  { q: "¿No hay nada escrito sobre qué pasa si un socio se va, falta o llega el relevo?", s: ["legal-y-mediacion", "seguros-y-prevision-social"] },
+  { q: "Si mañana os bloquean los ordenadores o roban datos, ¿estaríais perdidos?", s: ["ciberseguridad"] },
 ];
 const nombres = Object.fromEntries([
   ...SERVICIOS.map((s) => [s.slug, { n: s.nombre, href: `/consultoria/${s.slug}/` }]),

@@ -9,7 +9,7 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
 ---
 <Base
   title="Consultoría para pymes y empresas familiares | Arcansi"
-  description="Consultoría para dirigentes de pymes y empresas familiares en toda España: organización, finanzas, relevo generacional y, como grupo, legal, seguros, personal, ciberseguridad y tecnología."
+  description="Consultoría para pymes y empresas familiares en toda España: organización, finanzas y relevo generacional, con legal, seguros, personal y tecnología."
   schema={[{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ_HOME.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }]}
 >
   <!-- ═══ PORTADA ═══ -->
@@ -85,13 +85,14 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
           ].map((f, i) => (
             <figure class:list={["carousel__slide", { "is-on": i === 0 }]} aria-hidden={i === 0 ? "false" : "true"}>
               <img src={`/img/${f.img}.webp`} srcset={`/img/${f.img}-900.webp 900w, /img/${f.img}.webp 1536w`} sizes="(max-width: 900px) 100vw, 50vw"
-                width="1536" height="1024" loading={i === 0 ? "eager" : "lazy"} decoding="async" alt={f.alt} />
+                width="1536" height="1024" loading="lazy" decoding="async" alt={f.alt} />
               <figcaption>{f.cap}</figcaption>
             </figure>
           ))}
         </div>
         <div class="carousel__dots">
-          {[0, 1, 2].map((i) => <button type="button" class:list={["carousel__dot", { "is-on": i === 0 }]} aria-label={`Ver imagen ${i + 1}`}></button>)}
+          {[0, 1, 2].map((i) => <button type="button" class:list={["carousel__dot", { "is-on": i === 0 }]} aria-label={`Ver imagen ${i + 1}`} aria-current={i === 0 ? "true" : "false"}></button>)}
+          <button type="button" class="carousel__pause" aria-label="Pausar el carrusel" aria-pressed="false">❚❚</button>
         </div>
       </div>
       <div class="perfil__copy">
@@ -370,12 +371,21 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
     const show = (n: number) => {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, k) => { s.classList.toggle("is-on", k === i); s.setAttribute("aria-hidden", String(k !== i)); });
-      dots.forEach((d, k) => d.classList.toggle("is-on", k === i));
+      dots.forEach((d, k) => { d.classList.toggle("is-on", k === i); d.setAttribute("aria-current", String(k === i)); });
     };
-    const play = () => { if (!reduce) timer = window.setInterval(() => show(i + 1), 5000); };
+    const pauseBtn = c.querySelector<HTMLButtonElement>(".carousel__pause");
+    let paused = reduce;
+    const play = () => { window.clearInterval(timer); if (!paused) timer = window.setInterval(() => show(i + 1), 5000); };
     const stop = () => window.clearInterval(timer);
-    dots.forEach((d, k) => d.addEventListener("click", () => { stop(); show(k); play(); }));
+    dots.forEach((d, k) => d.addEventListener("click", () => { show(k); play(); }));
     c.addEventListener("pointerenter", stop); c.addEventListener("pointerleave", play);
+    c.addEventListener("focusin", stop); c.addEventListener("focusout", play);
+    c.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(i + 1); if (e.key === "ArrowLeft") show(i - 1); });
+    pauseBtn?.addEventListener("click", () => {
+      paused = !paused; pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.textContent = paused ? "▶" : "❚❚"; pauseBtn.setAttribute("aria-label", paused ? "Reanudar el carrusel" : "Pausar el carrusel");
+      if (paused) stop(); else play();
+    });
     play();
   });
 
@@ -659,6 +669,8 @@ const rots = [-1.6, 1.2, -0.8, 1.5, -1.2, 0.9];
   .carousel__dots { display: flex; gap: .5rem; justify-content: center; margin-top: 1rem; }
   .carousel__dot { width: 2.2rem; height: .4rem; padding: 0; border: 0; border-radius: 99px; background: rgba(0,28,67,.18); cursor: pointer; transition: background-color .3s; }
   .carousel__dot.is-on { background: var(--gold-press); }
+  .carousel__dots { align-items: center; }
+  .carousel__pause { margin-left: .6rem; padding: .2rem .55rem; border: 1px solid rgba(0,28,67,.25); border-radius: 6px; background: transparent; color: var(--navy); font-size: .75rem; cursor: pointer; }
   .carousel__dot:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   /* ── Camino ── */
   .camino__grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }

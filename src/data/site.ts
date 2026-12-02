@@ -12,6 +12,7 @@ export const NAV = [
   { href: "/servicios/", label: "Servicios" },
   { href: "/situaciones/", label: "Situaciones" },
   { href: "/sobre-arcansi/", label: "Sobre Arcansi" },
+  { href: "/blog/", label: "Blog" },
 ];
 
 /** Perfil del cliente: el dirigente que ha crecido sin estructura. */
@@ -35,7 +36,7 @@ export const NECESIDADES: Necesidad[] = [
   { t: "Crezco, pero sin control", d: "Todo pasa por ti y no sabes si ganas dinero.", href: "/consultoria/organizacion-empresarial/", tipo: "Consultoría" },
   { t: "Facturo y no veo beneficio", d: "Márgenes, tesorería y un cuadro de mando que entiendas.", href: "/consultoria/control-financiero/", tipo: "Consultoría" },
   { t: "Socios o familia en la empresa", d: "Pactos de socios, protocolo familiar y mediación.", href: "/servicios/legal-y-mediacion/", tipo: "Servicio" },
-  { t: "Preparar el relevo", d: "Sucesión ordenada y protección de los socios.", href: "/servicios/seguros-y-prevision-social/", tipo: "Servicio" },
+  { t: "Preparar el relevo", d: "Protocolo familiar, sucesión ordenada y protección de los socios.", href: "/servicios/legal-y-mediacion/#protocolo-familiar", tipo: "Servicio" },
   { t: "Me falta gente", d: "Profesionales externalizados, sin engordar la plantilla.", href: "/servicios/externalizacion-de-personal/", tipo: "Servicio" },
   { t: "Proteger y digitalizar", d: "Ciberseguridad, IA, software y web.", href: "/servicios/ciberseguridad/", tipo: "Servicio" },
 ];
@@ -64,6 +65,7 @@ export type Situacion = {
   puntos: string[];
   respuesta: string;
   servicios: string[];
+  extra?: { href: string; label: string }[];
 };
 
 export const SITUACIONES: Situacion[] = [
@@ -114,6 +116,7 @@ export const SITUACIONES: Situacion[] = [
     respuesta:
       "Aportamos la mirada externa que nadie de dentro puede dar: separamos lo personal de lo empresarial, ordenamos funciones y cuentas, y, si hace falta, formalizamos un pacto de socios o un protocolo familiar.",
     servicios: ["gestion-y-direccion", "control-financiero"],
+    extra: [{ href: "/servicios/legal-y-mediacion/", label: "Pactos de socios y protocolo familiar" }],
   },
   {
     id: "techo-de-cristal",
@@ -138,6 +141,7 @@ export const SITUACIONES: Situacion[] = [
     respuesta:
       "Analizamos dónde se atasca el trabajo, eliminamos pasos que no aportan y automatizamos lo básico, apoyándonos en colaboradores de IA cuando tiene sentido.",
     servicios: ["procesos-de-produccion", "logistica-y-compras"],
+    extra: [{ href: "/servicios/ia-software-y-digital/", label: "IA y software a medida" }],
   },
 ];
 

@@ -6,7 +6,7 @@ import { SITUACIONES, SERVICIOS, PERFIL } from "../data/site";
 const nombre = (slug: string) => SERVICIOS.find((s) => s.slug === slug)!;
 ---
 <Base
-  title="¿Te reconoces? El dirigente de pyme que ha crecido sin estructura"
+  title="Problemas típicos del dirigente de pyme y su solución"
   description="Facturar sin beneficio, una empresa que depende del dueño, conflictos entre socios, un equipo que no responde. Situaciones reales de pymes y cómo se ordenan."
 >
   <PageHero title={PERFIL.titulo} lomo="Situaciones" crumbs={[{ href: "/situaciones/", label: "Situaciones" }]}>
@@ -36,6 +36,7 @@ const nombre = (slug: string) => SERVICIOS.find((s) => s.slug === slug)!;
             <p>{s.respuesta}</p>
             <p class="case__svc">
               {s.servicios.map((x, i) => (<>{i > 0 && " · "}<a href={`/consultoria/${x}/`}>{nombre(x).nombre}</a></>))}
+              {(s.extra ?? []).map((e) => (<> · <a href={e.href}>{e.label}</a></>))}
             </p>
           </div>
         </article>
