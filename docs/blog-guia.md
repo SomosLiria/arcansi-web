@@ -45,7 +45,7 @@ Marca con [x] cuando se publique.
 - [x] Facturo mucho pero no gano dinero
 - [x] Protocolo familiar en una pyme
 - [x] Relevo generacional en una pyme pequeña: por dónde empezar
-- [ ] Pacto de socios: qué debe incluir y cuándo firmarlo
+- [x] Pacto de socios: qué debe incluir y cuándo firmarlo
 - [ ] Conflicto entre hermanos socios: cómo ordenarlo sin romper la familia
 - [ ] Cómo calcular el margen real de cada producto o servicio
 - [ ] Previsión de tesorería a 13 semanas para pymes (con plantilla)
